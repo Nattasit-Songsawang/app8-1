@@ -1,34 +1,61 @@
 import React from 'react'
-
+ 
 export default function FormPost() {
-
-  const [postedData, setPostedData] = React.useState('')
-  const form = React.useRef()
-
-  const onSubmit = (e) => {
-    e.preventDefault()
-
-    const formData = new FormData(form.current)
-    const data = Object.fromEntries(formData.entries())
-
-    fetch('/api/form-post', {
-      method: 'POST',
-      body: JSON.stringify(data),
-      headers: {'Content-Type':'application/json'}
-    })
-    .then(res => res.text())
-    .then(result => setPostedData(result))
-  }
-
-  return (
-    <div style={{textAlign:'center'}}>
-      <form ref={form} onSubmit={onSubmit}>
-        <input name="name" placeholder="ชื่อ"/><br/>
-        <input name="email" placeholder="อีเมล"/><br/>
-        <textarea name="message" placeholder="ข้อความ"></textarea><br/>
-        <button>ส่ง</button>
-      </form>
-      <div dangerouslySetInnerHTML={{__html: postedData}}></div>
-    </div>
-  )
+ 
+    let [postedData, setPostedData] = React.useState('')
+    const form = React.useRef()
+ 
+    const onSubmitForm = (event) => {
+ 
+        event.preventDefault()
+ 
+        const formData = new FormData(form.current)
+        const formEnt = Object.fromEntries(formData.entries())
+ 
+        fetch('/api/form-post', {
+ 
+            method: 'POST',
+            body: JSON.stringify(formEnt),
+            headers: {'Content-Type':'application/json'}
+ 
+        })
+        .then(response => response.text())
+        .then(result => setPostedData(result))
+        .catch(err => alert(err))
+    }
+ 
+    const inputStyle = {
+        margin: '5px 0'
+    }
+ 
+    return (
+        <div style={{margin:'30px'}}>
+ 
+            <form ref={form} onSubmit={onSubmitForm}>
+                <div>ติดต่อเรา</div>
+ 
+                <input type="text" name="name"
+                       placeholder="ชื่อ"
+                       style={inputStyle} /><br/>
+ 
+                <input type="email" name="email"
+                       placeholder="อีเมล"
+                       style={inputStyle} /><br/>
+ 
+                <textarea name="message"
+                          placeholder="ข้อความ"
+                          style={inputStyle}></textarea><br/>
+ 
+                <button>ตกลง</button>
+            </form>
+ 
+            <br/>
+ 
+            <div
+              dangerouslySetInnerHTML={{__html: postedData}}>
+            </div>
+ 
+        </div>
+    )
 }
+ 

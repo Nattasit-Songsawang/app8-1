@@ -1,31 +1,33 @@
-import React from 'react'
-
-export default function RestBasic() {
-
-  const [serverTime, setServerTime] = React.useState('')
-  const [footballResult, setFootballResult] = React.useState('')
-
-  const showTime = () => {
-    fetch('/api/server-time')
-      .then(res => res.json())
-      .then(result => {
-        setServerTime(`${result.hour}:${result.minute}:${result.second}`)
-      })
-  }
-
-  const showFootball = () => {
-    fetch('/api/football-result')
-      .then(res => res.text())
-      .then(result => setFootballResult(result))
-  }
-
-  return (
-    <div style={{textAlign:'center'}}>
-      <button onClick={showTime}>แสดงเวลา</button>
-      <div>{serverTime}</div>
-      <br/>
-      <button onClick={showFootball}>ผลฟุตบอล</button>
-      <div dangerouslySetInnerHTML={{__html: footballResult}}></div>
-    </div>
-  )
+import React from "react";
+ 
+export default function RestBasic(){
+    let [serverTime,setServerTime] = React.useState('')
+    let [footballResult,setFootballResult] = React.useState('')
+ 
+    const onClickShowTime =() =>{
+        fetch('/api/server-time')
+        .then(response => response.json())
+        .then(result => {
+            let r = <>{result.hour}:{result.minute}:{result.second}</>
+            setServerTime(r)
+        })
+        .catch(err => alert(err))
+    }
+ 
+    const onClickFootballResult = () => {
+        fetch('/api/football-result')
+        .then(response => response.text())
+        .then(result => setFootballResult(result))
+        .catch(err => alert(err))
+    }
+    return(
+        <div style={{textAlign:'center',marginTop:'20px'}}>
+            <button onClick={onClickShowTime}>แสดงเวลาจาก Server</button>
+            <div>{serverTime}</div>
+            <br/>
+            <button onClick={onClickFootballResult}>แสดงผลการแข่งขัน</button><br/>
+            <div dangerouslySetInnerHTML={{__html:footballResult}}></div>
+            </div>
+    )
 }
+ 
